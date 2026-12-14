@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  /* Extracted directly from the AARA Brand Logo */
+  --color-obsidian: #070707;
+  --color-onyx: #111111;
+  --color-charcoal: #1B1917;
+  --color-cognac: #7A4326;
+  --color-champagne: #D8B27A;
+  --color-alabaster: #F7F4EF;
+  --color-linen: #EDE7DD;
+  --color-ash: #8C857B;
+
+  /* Luxury Typography Tokens */
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-alabaster);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* Infinite Kinetic Marquee (Shopify-inspired smooth motion) */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #070707;
+}
+::-webkit-scrollbar-thumb {
+  background: #7A4326;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D8B27A;
+}
